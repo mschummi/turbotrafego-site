@@ -22,3 +22,9 @@ A TurboTráfego foi fundada por Miguel Conceição e serve empresas, empresário
 ## Área de atuação
 
 Portugal, com atendimento a empresas, empresários e empreendedores de múltiplos setores.
+
+## Blogue
+
+- [Blogue TurboTráfego](https://agencia.turbotrafego.pt/blog/): guias e análises sobre tráfego pago, agentes de IA e automação.
+- [Meta Business Agent ou agente de IA personalizado: qual escolher para o WhatsApp da sua empresa?](https://agencia.turbotrafego.pt/blog/meta-business-agent-agente-ia-whatsapp.html): O agente gratuito da Meta chega para o seu negócio ou precisa de um agente à medida? Comparação com critérios, tabela e passos para decidir.
+- [Publicidade de clínicas de estética em Portugal: o que a ERS permite e o que pode dar coima](https://agencia.turbotrafego.pt/blog/publicidade-clinica-estetica-ers.html): O que a ERS exige nos anúncios e nas redes sociais de uma clínica de estética, o que é proibido e quanto custam as coimas.
