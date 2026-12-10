@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -63,6 +63,18 @@
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/angariar-imoveis-anuncios-imobiliarias.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/blog/ia-decisao-compra-pme-chatgpt.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/blog/estatuto-pessoa-idosa-apoio-domiciliario.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>

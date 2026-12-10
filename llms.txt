@@ -26,6 +26,8 @@ Portugal, com atendimento a empresas, empresários e empreendedores de múltiplo
 ## Blogue
 
 - [Blogue TurboTráfego](https://agencia.turbotrafego.pt/blog/): guias e análises sobre tráfego pago, agentes de IA e automação.
+- [71% dos portugueses já usam IA para decidir compras: como pôr a sua PME nas respostas do ChatGPT](https://agencia.turbotrafego.pt/blog/ia-decisao-compra-pme-chatgpt.html): Dados do estudo IPAM 2026, como o ChatGPT e a Google escolhem empresas e passos para uma PME aparecer nas respostas de IA.
+- [Estatuto da Pessoa Idosa e Bolsa de Cuidadores: o que as famílias perguntam e como uma empresa de apoio domiciliário deve responder](https://agencia.turbotrafego.pt/blog/estatuto-pessoa-idosa-apoio-domiciliario.html): O que muda com a Lei 7/2026, como funciona a Bolsa de Cuidadores e como responder às famílias.
 - [Meta Business Agent ou agente de IA personalizado: qual escolher para o WhatsApp da sua empresa?](https://agencia.turbotrafego.pt/blog/meta-business-agent-agente-ia-whatsapp.html): O agente gratuito da Meta chega para o seu negócio ou precisa de um agente à medida? Comparação com critérios, tabela e passos para decidir.
 - [Publicidade de clínicas de estética em Portugal: o que a ERS permite e o que pode dar coima](https://agencia.turbotrafego.pt/blog/publicidade-clinica-estetica-ers.html): O que a ERS exige nos anúncios e nas redes sociais de uma clínica de estética, o que é proibido e quanto custam as coimas.
 - [Agente de IA no WhatsApp e no site: o que o AI Act obriga as PME a avisar desde 2026](https://agencia.turbotrafego.pt/blog/ai-act-agente-ia-whatsapp-aviso-pme.html): O que o artigo 50.º do AI Act exige aos chatbots e agentes de IA desde agosto de 2026, quem fiscaliza em Portugal, coimas para PME e exemplos de aviso.
