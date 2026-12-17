@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -75,6 +75,18 @@
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/estatuto-pessoa-idosa-apoio-domiciliario.html</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/blog/leads-clinica-marcacoes-meta-crm.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/blog/ia-pme-2027-o-que-preparar.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
