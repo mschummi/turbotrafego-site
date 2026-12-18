@@ -1,15 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3BCFHN6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none';">
 <title>Automações e Agentes de IA | TurboTráfego</title>
 <meta name="description" content="Agentes de IA para WhatsApp e redes sociais que qualificam leads, agendam e fazem o acompanhamento 24 horas por dia, integrados num CRM que organiza automaticamente os clientes gerados pelas campanhas. Análise gratuita.">
 <link rel="canonical" href="https://agencia.turbotrafego.pt/automacoes-agentes-ia.html">
@@ -22,7 +16,7 @@
 <meta name="keywords" content="automações e agentes de IA, agente de IA para WhatsApp, qualificação automática de leads, agendamento automático, CRM para campanhas de anúncios, nutrição automática de leads, atendimento automatizado 24 horas, agência de automações Portugal, TurboTráfego">
 <link rel="alternate" hreflang="pt-pt" href="https://agencia.turbotrafego.pt/automacoes-agentes-ia.html">
 <link rel="alternate" hreflang="x-default" href="https://agencia.turbotrafego.pt/automacoes-agentes-ia.html">
-<link rel="icon" type="image/png" href="/logo.png">
+<link rel="icon" type="image/webp" href="/turbotrafego-logo.webp">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TurboTráfego">
@@ -279,8 +273,69 @@
   ]
 }
 </script>
+<style>
+.leadgen-overlay{position:fixed;inset:0;background:rgba(5,5,6,0.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;}
+.leadgen-overlay.is-open{display:flex;}
+.leadgen-modal{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius);padding:36px 32px;box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);}
+.leadgen-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--text-muted);font-size:26px;line-height:1;cursor:pointer;}
+.leadgen-close:hover{color:var(--text);}
+.leadgen-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.leadgen-title{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:600;margin-bottom:12px;line-height:1.25;}
+.leadgen-sub{font-size:14px;color:var(--text-muted);margin-bottom:26px;line-height:1.5;}
+.leadgen-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.leadgen-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;}
+.leadgen-input{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--text);font-family:inherit;}
+.leadgen-input:focus{outline:none;border-color:var(--border-strong);}
+.leadgen-radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.leadgen-radio{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--text-muted);cursor:pointer;}
+.leadgen-radio:has(input:checked){border-color:var(--border-strong);color:var(--text);}
+.leadgen-radio input{accent-color:var(--gold);width:16px;height:16px;flex:none;}
+.leadgen-submit{width:100%;margin-top:26px;padding:15px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold-strong),var(--gold-deep));color:#1a1408;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
+.leadgen-submit:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(212,175,106,0.75);}
+@media(max-width:560px){.leadgen-row{grid-template-columns:1fr;}.leadgen-radio-grid{grid-template-columns:1fr;}.leadgen-modal{padding:28px 22px;}}
+</style>
 </head>
 <body>
+<div class="leadgen-overlay" id="leadgenOverlay" aria-hidden="true">
+  <div class="leadgen-modal" role="dialog" aria-modal="true" aria-labelledby="leadgenTitle">
+    <button type="button" class="leadgen-close" id="leadgenClose" aria-label="Fechar">&times;</button>
+    <div class="leadgen-eyebrow">Candidatura</div>
+    <h3 class="leadgen-title" id="leadgenTitle">Peça a sua avaliação inicial gratuita</h3>
+    <p class="leadgen-sub">Antes de continuar a explorar o site, deixe os seus dados. A nossa equipa entra em contacto em poucas horas.</p>
+    <form class="leadgen-form" id="leadgenForm">
+      <div class="leadgen-row">
+        <div class="leadgen-field">
+          <label class="leadgen-label" for="lgNome">Nome *</label>
+          <input class="leadgen-input" type="text" id="lgNome" name="nome" placeholder="O seu nome" required>
+        </div>
+        <div class="leadgen-field">
+          <label class="leadgen-label" for="lgEmail">Email *</label>
+          <input class="leadgen-input" type="email" id="lgEmail" name="email" placeholder="email@exemplo.pt" required>
+        </div>
+      </div>
+      <div class="leadgen-row">
+        <div class="leadgen-field">
+          <label class="leadgen-label" for="lgWhats">Número de WhatsApp *</label>
+          <input class="leadgen-input" type="tel" id="lgWhats" name="whatsapp" placeholder="+351 9XX XXX XXX" required>
+        </div>
+        <div class="leadgen-field">
+          <label class="leadgen-label" for="lgNicho">Nicho de Mercado *</label>
+          <input class="leadgen-input" type="text" id="lgNicho" name="nicho" placeholder="Ex: Clínica de estética" required>
+        </div>
+      </div>
+      <div class="leadgen-field">
+        <label class="leadgen-label">Faturação Mensal Atual do Negócio *</label>
+        <div class="leadgen-radio-grid">
+          <label class="leadgen-radio"><input type="radio" name="faturacao" value="Entre 0€ e 5.000€" required><span>Entre 0€ e 5.000€</span></label>
+          <label class="leadgen-radio"><input type="radio" name="faturacao" value="Entre 5.000€ e 10.000€" required><span>Entre 5.000€ e 10.000€</span></label>
+          <label class="leadgen-radio"><input type="radio" name="faturacao" value="Entre 10.000€ e 20.000€" required><span>Entre 10.000€ e 20.000€</span></label>
+          <label class="leadgen-radio"><input type="radio" name="faturacao" value="Mais de 20.000€" required><span>Mais de 20.000€</span></label>
+        </div>
+      </div>
+      <button type="submit" class="leadgen-submit">Pedir Avaliação Gratuita</button>
+    </form>
+  </div>
+</div>
 
 <div class="bg-fx" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -288,7 +343,7 @@
 <header id="siteHeader">
   <div class="nav">
     <a href="/" class="brand">
-      <img src="/logo.png" alt="Logótipo TurboTráfego">
+      <img src="/turbotrafego-logo.webp" alt="Logótipo TurboTráfego">
       <span class="brand-name">Turbo<span>Tráfego</span></span>
     </a>
     <nav class="nav-links">
@@ -297,7 +352,6 @@
       <a href="/#sobre">Sobre</a>
       <a href="/#faq">FAQ</a>
       <a href="/#contacto">Contacto</a>
-      <a href="/blog/">Blogue</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary" href="https://wa.me/351928406024?text=Ol%C3%A1%20Miguel%2C%20quero%20saber%20mais%20sobre%20automa%C3%A7%C3%B5es%20e%20agentes%20de%20IA." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -312,7 +366,6 @@
     <a href="/#sobre">Sobre</a>
     <a href="/#faq">FAQ</a>
     <a href="/#contacto">Contacto</a>
-    <a href="/blog/">Blogue</a>
   </div>
 </header>
 
@@ -497,7 +550,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <a href="/" class="brand">
-        <img src="/logo.png" alt="Logótipo TurboTráfego">
+        <img src="/turbotrafego-logo.webp" alt="Logótipo TurboTráfego">
         <div>
           <div class="brand-name">Turbo<span>Tráfego</span></div>
           <div style="font-size:12px;color:var(--text-faint);">Sistemas de tráfego, redes sociais e IA para empresas em Portugal</div>
@@ -564,5 +617,61 @@
   updateScrollProgress();
 </script>
 
+<script>
+(function(){
+  var overlay = document.getElementById('leadgenOverlay');
+  var closeBtn = document.getElementById('leadgenClose');
+  var form = document.getElementById('leadgenForm');
+  if(!overlay || !form) return;
+  var STORAGE_KEY = 'tt_leadgen_dismissed_until';
+  var dismissedUntil = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+
+  function openModal(){
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(remember){
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(remember){
+      var threeDays = 3*24*60*60*1000;
+      localStorage.setItem(STORAGE_KEY, String(Date.now() + threeDays));
+    }
+  }
+
+  if(Date.now() > dismissedUntil){
+    window.setTimeout(openModal, 900);
+  }
+
+  closeBtn.addEventListener('click', function(){ closeModal(true); });
+  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(true); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal(true); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.checkValidity()){ form.reportValidity(); return; }
+    var nome = document.getElementById('lgNome').value.trim();
+    var email = document.getElementById('lgEmail').value.trim();
+    var whats = document.getElementById('lgWhats').value.trim();
+    var nicho = document.getElementById('lgNicho').value.trim();
+    var faturacaoEl = form.querySelector('input[name="faturacao"]:checked');
+    var faturacao = faturacaoEl ? faturacaoEl.value : '';
+
+    var msg = 'Olá Miguel, quero pedir a avaliação inicial gratuita.\n' +
+      'Nome: ' + nome + '\n' +
+      'Email: ' + email + '\n' +
+      'WhatsApp: ' + whats + '\n' +
+      'Nicho: ' + nicho + '\n' +
+      'Faturação mensal: ' + faturacao;
+
+    var waUrl = 'https://wa.me/351928406024?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank', 'noopener');
+    closeModal(true);
+    form.reset();
+  });
+})();
+</script>
 </body>
 </html>
