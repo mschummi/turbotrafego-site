@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3BCFHN6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -129,6 +140,17 @@
   .wa-float{position:fixed;bottom:24px;right:24px;z-index:90;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold-strong),var(--gold-deep));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(212,175,106,0.6);color:#151006;}
   .wa-float:hover{transform:scale(1.06);}
   .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-strong));z-index:200;transition:width .1s linear;}
+
+  /* COOKIE CONSENT BANNER */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--bg-alt);border-top:1px solid var(--border-strong);padding:16px;display:none;}
+  .cookie-banner.show{display:block;}
+  .cookie-banner-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+  .cookie-banner-inner p{margin:0;font-size:13.5px;color:var(--text-muted);flex:1 1 320px;}
+  .cookie-banner-inner a{color:var(--gold);text-decoration:underline;}
+  .cookie-banner-actions{display:flex;gap:10px;flex:0 0 auto;}
+  .cookie-banner-actions button{border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);}
+  .cookie-banner-actions #turbo-cookie-accept{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600;}
+  @media(max-width:640px){.cookie-banner-inner{flex-direction:column;align-items:stretch;}.cookie-banner-actions{justify-content:flex-end;}}
 </style>
 </head>
 <body>
@@ -279,7 +301,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 TurboTráfego. Todos os direitos reservados. · <a href="/privacidade.html" style="color:inherit;text-decoration:underline;">Política de Privacidade</a></span>
+      <span>© 2026 TurboTráfego. Todos os direitos reservados. · <a href="/privacidade.html" style="color:inherit;text-decoration:underline;">Política de Privacidade</a> · <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Livro de Reclamações Eletrónico</a></span>
       <span>agencia.turbotrafego.pt · comercial@turbotrafego.pt · +351 928 406 024</span>
     </div>
   </div>
@@ -308,5 +330,46 @@
   updateScrollProgress();
 </script>
 
+
+<div id="turbo-cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Consentimento de cookies">
+  <div class="cookie-banner-inner">
+    <p>Usamos cookies para medir o desempenho dos anúncios e melhorar a sua experiência. Pode aceitar ou rejeitar os cookies não essenciais. <a href="/privacidade.html">Saber mais</a>.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" id="turbo-cookie-reject">Rejeitar</button>
+      <button type="button" id="turbo-cookie-accept">Aceitar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function gtagConsentUpdate(state){
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','update',{
+      'ad_storage': state,
+      'ad_user_data': state,
+      'ad_personalization': state,
+      'analytics_storage': state
+    });
+  }
+  var KEY='turbo_cookie_consent';
+  var banner=document.getElementById('turbo-cookie-banner');
+  var stored=null;
+  try{ stored = localStorage.getItem(KEY); }catch(e){}
+  if(stored==='granted'){ gtagConsentUpdate('granted'); }
+  else if(stored!=='denied' && banner){ banner.classList.add('show'); }
+  var acceptBtn=document.getElementById('turbo-cookie-accept');
+  var rejectBtn=document.getElementById('turbo-cookie-reject');
+  if(acceptBtn){ acceptBtn.addEventListener('click', function(){
+    try{ localStorage.setItem(KEY,'granted'); }catch(e){}
+    gtagConsentUpdate('granted');
+    banner.classList.remove('show');
+  });}
+  if(rejectBtn){ rejectBtn.addEventListener('click', function(){
+    try{ localStorage.setItem(KEY,'denied'); }catch(e){}
+    banner.classList.remove('show');
+  });}
+})();
+</script>
 </body>
 </html>

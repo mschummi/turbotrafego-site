@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'wait_for_update': 500
+  });
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3BCFHN6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -12,7 +23,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://turbocrm.higgsfield.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://connect.facebook.net https://www.facebook.com; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <title>Automações e Agentes de IA | TurboTráfego</title>
-<meta name="description" content="Agentes de IA para WhatsApp e redes sociais que qualificam leads, agendam e fazem o acompanhamento 24 horas por dia, integrados num CRM que organiza automaticamente os clientes gerados pelas campanhas. Análise gratuita.">
+<meta name="description" content="Agentes de IA para WhatsApp que qualificam leads e agendam 24h por dia, integrados num CRM que organiza automaticamente os clientes das campanhas.">
 <link rel="canonical" href="https://agencia.turbotrafego.pt/automacoes-agentes-ia.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="googlebot" content="index, follow">
@@ -215,6 +226,17 @@
   .breadcrumb a{color:var(--text-faint);}
   .breadcrumb a:hover{color:var(--gold);}
   @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+
+  /* COOKIE CONSENT BANNER */
+  .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--bg-alt);border-top:1px solid var(--border-strong);padding:16px;display:none;}
+  .cookie-banner.show{display:block;}
+  .cookie-banner-inner{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;}
+  .cookie-banner-inner p{margin:0;font-size:13.5px;color:var(--text-muted);flex:1 1 320px;}
+  .cookie-banner-inner a{color:var(--gold);text-decoration:underline;}
+  .cookie-banner-actions{display:flex;gap:10px;flex:0 0 auto;}
+  .cookie-banner-actions button{border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text);}
+  .cookie-banner-actions #turbo-cookie-accept{background:var(--gold);color:#1a1a1a;border-color:var(--gold);font-weight:600;}
+  @media(max-width:640px){.cookie-banner-inner{flex-direction:column;align-items:stretch;}.cookie-banner-actions{justify-content:flex-end;}}
 </style>
 <script type="application/ld+json">
 {
@@ -244,7 +266,8 @@
       "name": "Automações e Agentes de IA | TurboTráfego",
       "isPartOf": { "@id": "https://agencia.turbotrafego.pt/#website" },
       "about": { "@id": "https://agencia.turbotrafego.pt/automacoes-agentes-ia.html#service" },
-      "inLanguage": "pt-PT"
+      "inLanguage": "pt-PT",
+      "dateModified": "2026-12-18"
     },
     {
       "@type": "FAQPage",
@@ -521,7 +544,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 TurboTráfego. Todos os direitos reservados. · <a href="/privacidade.html" style="color:inherit;text-decoration:underline;">Política de Privacidade</a></span>
+      <span>© 2026 TurboTráfego. Todos os direitos reservados. · <a href="/privacidade.html" style="color:inherit;text-decoration:underline;">Política de Privacidade</a> · <a href="https://www.livroreclamacoes.pt/Inicio/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Livro de Reclamações Eletrónico</a></span>
       <span>agencia.turbotrafego.pt · comercial@turbotrafego.pt · +351 928 406 024</span>
     </div>
   </div>
@@ -565,5 +588,46 @@
   updateScrollProgress();
 </script>
 
+
+<div id="turbo-cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Consentimento de cookies">
+  <div class="cookie-banner-inner">
+    <p>Usamos cookies para medir o desempenho dos anúncios e melhorar a sua experiência. Pode aceitar ou rejeitar os cookies não essenciais. <a href="/privacidade.html">Saber mais</a>.</p>
+    <div class="cookie-banner-actions">
+      <button type="button" id="turbo-cookie-reject">Rejeitar</button>
+      <button type="button" id="turbo-cookie-accept">Aceitar</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function gtagConsentUpdate(state){
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent','update',{
+      'ad_storage': state,
+      'ad_user_data': state,
+      'ad_personalization': state,
+      'analytics_storage': state
+    });
+  }
+  var KEY='turbo_cookie_consent';
+  var banner=document.getElementById('turbo-cookie-banner');
+  var stored=null;
+  try{ stored = localStorage.getItem(KEY); }catch(e){}
+  if(stored==='granted'){ gtagConsentUpdate('granted'); }
+  else if(stored!=='denied' && banner){ banner.classList.add('show'); }
+  var acceptBtn=document.getElementById('turbo-cookie-accept');
+  var rejectBtn=document.getElementById('turbo-cookie-reject');
+  if(acceptBtn){ acceptBtn.addEventListener('click', function(){
+    try{ localStorage.setItem(KEY,'granted'); }catch(e){}
+    gtagConsentUpdate('granted');
+    banner.classList.remove('show');
+  });}
+  if(rejectBtn){ rejectBtn.addEventListener('click', function(){
+    try{ localStorage.setItem(KEY,'denied'); }catch(e){}
+    banner.classList.remove('show');
+  });}
+})();
+</script>
 </body>
 </html>
