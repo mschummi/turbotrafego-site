@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3BCFHN6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+</script>
+  <!-- Google Ads: etiqueta de conversao (independente do GTM, para a campanha de Pesquisa da TurboTrafego) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16552238232"></script>
+  <script>
+      gtag('config', 'AW-16552238232');    
+  </script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none';">
 <title>TurboTráfego · Tráfego, Redes Sociais e IA para o seu Negócio</title>
 <meta name="description" content="Agência de marketing digital que entrega sistemas completos de aquisição de clientes: tráfego pago, redes sociais, automação com inteligência artificial e CRM personalizado, para empresas em Portugal, com atendimento e qualificação automática 24 horas por dia.">
 <link rel="canonical" href="https://agencia.turbotrafego.pt/">
@@ -434,6 +445,71 @@
   .contact-row a,.contact-row span{font-size:14.5px;}
   .contact-row small{display:block;color:var(--text-faint);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;}
 
+  /* LEAD FORM */
+  .lead-form-section{background:var(--bg);border-top:1px solid var(--border);}
+  .lead-form{
+    background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius);
+    padding:36px;max-width:640px;margin:36px auto 0;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-size:12.5px;color:var(--text-muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;}
+  .form-group input[type="text"],.form-group input[type="email"],.form-group input[type="tel"]{
+    width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:9px;
+    padding:12px 14px;color:var(--text);font-size:14.5px;font-family:inherit;transition:border-color .2s;
+  }
+  .form-group input::placeholder{color:var(--text-faint);}
+  .form-group input:focus{outline:none;border-color:var(--gold);}
+  .radio-group{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+  @media(max-width:600px){.radio-group{grid-template-columns:1fr;}}
+  .radio-option{
+    display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:9px;
+    padding:11px 14px;font-size:13.5px;color:var(--text-muted);cursor:pointer;transition:border-color .2s,color .2s,background .2s;
+  }
+  .radio-option:hover{border-color:var(--border-strong);}
+  .radio-option input{accent-color:var(--gold);flex:none;}
+  .radio-option.checked{border-color:var(--gold);color:var(--text);background:rgba(212,175,106,0.07);}
+  .lead-form-status{margin-top:14px;font-size:13.5px;text-align:center;min-height:18px;}
+  .lead-form-status.form-feedback{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:18px;padding:16px 18px;border-radius:12px;font-size:15px;font-weight:600;
+    line-height:1.4;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease;
+  }
+  .lead-form-status.form-feedback.visible{opacity:1;transform:translateY(0);}
+  .lead-form-status.form-feedback .fb-icon{flex:none;font-size:20px;line-height:1;}
+  .lead-form-status.form-feedback.success{
+    background:rgba(212,175,106,0.14);border:1.5px solid var(--gold);color:var(--text);
+  }
+  .lead-form-status.form-feedback.error{
+    background:rgba(224,122,122,0.12);border:1.5px solid #e07a7a;color:var(--text);
+  }
+  @media(max-width:600px){
+    .lead-form-status.form-feedback{font-size:14px;padding:14px;}
+  }
+
+  /* LEAD POPUP (formulário do topo) */
+  .lead-popup-overlay{
+    position:fixed;inset:0;background:rgba(10,8,4,0.78);display:flex;align-items:center;justify-content:center;
+    z-index:9999;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .lead-popup-overlay.open{opacity:1;pointer-events:auto;}
+  .lead-popup-card{
+    position:relative;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;
+    background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius);
+    padding:38px;transform:translateY(18px) scale(.97);transition:transform .3s ease;
+  }
+  .lead-popup-overlay.open .lead-popup-card{transform:translateY(0) scale(1);}
+  .lead-popup-card .lead-form{background:none;border:none;padding:0;margin:20px 0 0;max-width:none;}
+  .lead-popup-close{
+    position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text-muted);
+    font-size:28px;line-height:1;cursor:pointer;padding:4px 10px;transition:color .2s;
+  }
+  .lead-popup-close:hover{color:var(--text);}
+  @media(max-width:600px){
+    .lead-popup-card{padding:26px;}
+  }
+
   /* FOOTER */
   footer{padding:50px 0 30px;border-top:1px solid var(--border);background:var(--bg);}
   .footer-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;margin-bottom:30px;}
@@ -531,14 +607,7 @@
         "Qualificação Automática de Leads",
         "Sistemas Completos de Aquisição de Clientes"
       ],
-      "areaServed": {
-        "@type": "Country",
-        "name": "Portugal"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "PT"
-      },
+      "areaServed": [{"@type": "Country","name": "Portugal"},{"@type": "City","name": "Lisboa"}],"address": {"@type": "PostalAddress","addressLocality": "Lisboa","addressCountry": "PT"},
       "founder": { "@id": "https://agencia.turbotrafego.pt/#founder" },
       "sameAs": [
         "https://www.instagram.com/turbotrafego_gt/",
@@ -687,14 +756,6 @@
             "@type": "Answer",
             "text": "O investimento é definido após a análise gratuita, consoante os objetivos, o setor e a realidade concreta do seu negócio."
           }
-        },
-        {
-          "@type": "Question",
-          "name": "Garantem resultados?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Garantimos que, ao fim de 60 dias, o seu negócio está a receber leads qualificados através do sistema implementado. O alcance exato desta garantia depende dos serviços contratados e efetivamente implementados em cada negócio."
-          }
         }
       ]
     },
@@ -736,70 +797,8 @@
   ]
 }
 </script>
-<style>
-.leadgen-overlay{position:fixed;inset:0;background:rgba(5,5,6,0.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;}
-.leadgen-overlay.is-open{display:flex;}
-.leadgen-modal{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:var(--card);border:1px solid var(--border-strong);border-radius:var(--radius);padding:36px 32px;box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);}
-.leadgen-close{position:absolute;top:18px;right:18px;background:none;border:none;color:var(--text-muted);font-size:26px;line-height:1;cursor:pointer;}
-.leadgen-close:hover{color:var(--text);}
-.leadgen-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
-.leadgen-title{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:600;margin-bottom:12px;line-height:1.25;}
-.leadgen-sub{font-size:14px;color:var(--text-muted);margin-bottom:26px;line-height:1.5;}
-.leadgen-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
-.leadgen-label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;}
-.leadgen-input{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--text);font-family:inherit;}
-.leadgen-input:focus{outline:none;border-color:var(--border-strong);}
-.leadgen-radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
-.leadgen-radio{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--text-muted);cursor:pointer;}
-.leadgen-radio:has(input:checked){border-color:var(--border-strong);color:var(--text);}
-.leadgen-radio input{accent-color:var(--gold);width:16px;height:16px;flex:none;}
-.leadgen-submit{width:100%;margin-top:26px;padding:15px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--gold-strong),var(--gold-deep));color:#1a1408;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
-.leadgen-submit:hover{transform:translateY(-2px);box-shadow:0 14px 36px -8px rgba(212,175,106,0.75);}
-@media(max-width:560px){.leadgen-row{grid-template-columns:1fr;}.leadgen-radio-grid{grid-template-columns:1fr;}.leadgen-modal{padding:28px 22px;}}
-</style>
 </head>
 <body>
-<div class="leadgen-overlay" id="leadgenOverlay" aria-hidden="true">
-  <div class="leadgen-modal" role="dialog" aria-modal="true" aria-labelledby="leadgenTitle">
-    <button type="button" class="leadgen-close" id="leadgenClose" aria-label="Fechar">&times;</button>
-    <div class="leadgen-eyebrow">Candidatura</div>
-    <h3 class="leadgen-title" id="leadgenTitle">Peça a sua avaliação inicial gratuita</h3>
-    <p class="leadgen-sub">Antes de continuar a explorar o site, deixe os seus dados. A nossa equipa entra em contacto em poucas horas.</p>
-    <form class="leadgen-form" id="leadgenForm">
-      <div class="leadgen-row">
-        <div class="leadgen-field">
-          <label class="leadgen-label" for="lgNome">Nome *</label>
-          <input class="leadgen-input" type="text" id="lgNome" name="nome" placeholder="O seu nome" required>
-        </div>
-        <div class="leadgen-field">
-          <label class="leadgen-label" for="lgEmail">Email *</label>
-          <input class="leadgen-input" type="email" id="lgEmail" name="email" placeholder="email@exemplo.pt" required>
-        </div>
-      </div>
-      <div class="leadgen-row">
-        <div class="leadgen-field">
-          <label class="leadgen-label" for="lgWhats">Número de WhatsApp *</label>
-          <input class="leadgen-input" type="tel" id="lgWhats" name="whatsapp" placeholder="+351 9XX XXX XXX" required>
-        </div>
-        <div class="leadgen-field">
-          <label class="leadgen-label" for="lgNicho">Nicho de Mercado *</label>
-          <input class="leadgen-input" type="text" id="lgNicho" name="nicho" placeholder="Ex: Clínica de estética" required>
-        </div>
-      </div>
-      <div class="leadgen-field">
-        <label class="leadgen-label">Faturação Mensal Atual do Negócio *</label>
-        <div class="leadgen-radio-grid">
-          <label class="leadgen-radio"><input type="radio" name="faturacao" value="Menos de 5.000" required><span>Menos de 5.000</span></label>
-          <label class="leadgen-radio"><input type="radio" name="faturacao" value="5.000 - 10.000" required><span>5.000 - 10.000</span></label>
-          <label class="leadgen-radio"><input type="radio" name="faturacao" value="10.000 - 20.000" required><span>10.000 - 20.000</span></label>
-          <label class="leadgen-radio"><input type="radio" name="faturacao" value="20.000 - 40.000" required><span>20.000 - 40.000</span></label>
-          <label class="leadgen-radio"><input type="radio" name="faturacao" value="+40.000" required><span>+40.000</span></label>
-        </div>
-      </div>
-      <button type="submit" class="leadgen-submit">Pedir Avaliação Gratuita</button>
-    </form>
-  </div>
-</div>
 
 <div class="bg-fx" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -816,6 +815,7 @@
       <a href="#sobre">Sobre</a>
       <a href="#faq">FAQ</a>
       <a href="#contacto">Contacto</a>
+      <a href="/blog/">Blogue</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary" href="https://wa.me/351928406024?text=Ol%C3%A1%20Miguel%2C%20quero%20saber%20mais%20sobre%20os%20vossos%20servi%C3%A7os." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -830,6 +830,7 @@
     <a href="#sobre">Sobre</a>
     <a href="#faq">FAQ</a>
     <a href="#contacto">Contacto</a>
+    <a href="/blog/">Blogue</a>
   </div>
 </header>
 
@@ -1082,7 +1083,7 @@
       <div class="reveal">
         <div class="eyebrow">Autoridade</div>
         <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:18px;">Conhecimento aplicado, não teórico</h2>
-        <p class="body-lg">Conhecimento construído em formações e mentorias reais, aplicado no terreno em negócios portugueses, não em fórmulas genéricas.</p>
+        <p class="body-lg">Conhecimento construído em formações e mentorias reais, aplicado no terreno em negócios portugueses, não em fórmulas genéricas.</p><p class="body-lg">Sediada na zona de Lisboa, a TurboTráfego trabalha de forma remota com empresas em todo o Portugal, sem necessidade de reuniões presenciais.</p>
         <div class="cred-list">
           <div class="cred-row"><span class="cred-tag">Automação</span><p>Mentoria Escola de Automação, Thales Laray</p></div>
           <div class="cred-row"><span class="cred-tag">Tráfego</span><p>Mentoria Gestor de Tráfego, Luciano Larrossa</p></div>
@@ -1196,11 +1197,6 @@
         <b>Padrão observado</b>
         <p>Segmentação ajustada ao setor, automação e acompanhamento contínuo, a combinação que gera previsibilidade e crescimento sustentado.</p>
       </div>
-      <div class="callout reveal" style="margin-top:20px;">
-        <b>Especialistas em Apoio Domiciliário</b>
-        <p>Trabalhamos lares, apoio domiciliário e babysitting todos os dias. Veja o serviço dedicado a este setor, com estratégia de tráfego, segmentação e automação específicas para quem presta cuidados em casa.</p>
-        <a class="btn btn-ghost" style="margin-top:16px;" href="/apoio-domiciliario.html">Ver página de Apoio Domiciliário</a>
-      </div>
     </div>
   </section>
 
@@ -1241,13 +1237,7 @@
           <div class="faq-a"><p>O primeiro contacto consiste numa análise inicial gratuita e sem compromisso, para avaliar se o sistema é adequado ao negócio em questão.</p></div>
         </div>
         <div class="faq-item reveal">
-          <div class="faq-q"><span>Qual é o investimento necessário?</span><span class="plus">+</span></div>
-          <div class="faq-a"><p>O investimento é definido após a análise gratuita, consoante os objetivos, o setor e a realidade concreta do seu negócio.</p></div>
-        </div>
-        <div class="faq-item reveal">
-          <div class="faq-q"><span>Garantem resultados?</span><span class="plus">+</span></div>
-          <div class="faq-a"><p>Garantimos que, ao fim de 60 dias, o seu negócio está a receber leads qualificados através do sistema implementado. O alcance exato desta garantia depende dos serviços contratados e efetivamente implementados em cada negócio.</p></div>
-        </div>
+          <div class="faq-q"><span>Qual é o investimento necessário?</span><span class="plus">+</span></div><div class="faq-a"><p>O investimento é definido após a análise gratuita, consoante os objetivos, o setor e a realidade concreta do seu negócio.</p></div></div><div class="faq-item reveal"><div class="faq-q"><span>Atendem empresas na zona de Lisboa?</span><span class="plus">+</span></div><div class="faq-a"><p>Sim. A TurboTráfego está sediada na zona de Lisboa, mas todo o trabalho é feito de forma remota, pelo que atendemos empresas, empresários e empreendedores em qualquer ponto de Portugal, sem perda de qualidade ou proximidade no acompanhamento.</p></div></div>
       </div>
     </div>
   </section>
@@ -1283,11 +1273,101 @@
         <div class="trust-chips">
           <span>Sem compromisso</span>
           <span>Resposta em poucas horas</span>
-          <span>Garantia de leads qualificados em 60 dias</span>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- FORMULÁRIO DE CAPTAÇÃO DE LEADS -->
+  <section class="section-pad lead-form-section" id="formulario">
+    <div class="wrap" style="max-width:680px;">
+      <div class="section-head reveal" style="text-align:center;max-width:100%;">
+        <div class="eyebrow" style="justify-content:center;">Candidatura</div>
+        <h2>Peça a sua avaliação inicial gratuita</h2>
+        <p>Preencha os dados abaixo. A nossa equipa entra em contacto em poucas horas.</p>
+      </div>
+      <form class="lead-form reveal" id="turbo-lead-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lead-nome">Nome *</label>
+            <input type="text" id="lead-nome" name="nome" placeholder="O seu nome" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="lead-email">Email *</label>
+            <input type="email" id="lead-email" name="email" placeholder="email@exemplo.pt" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lead-whatsapp">Número de WhatsApp *</label>
+            <input type="tel" id="lead-whatsapp" name="whatsapp" placeholder="+351 9XX XXX XXX" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label for="lead-nicho">Nicho de mercado *</label>
+            <input type="text" id="lead-nicho" name="nicho" placeholder="Ex: Clínica de estética" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Faturação mensal atual do negócio *</label>
+          <div class="radio-group" id="lead-faturacao-group">
+            <label class="radio-option"><input type="radio" name="faturacao" value="menos de 5k" required> Menos de 5.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 5k e 10k"> 5.000 - 10.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 10k e 20k"> 10.000 - 20.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 20k e 40k"> 20.000 - 40.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="mais de 40k"> +40.000</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="lead-form-submit">Pedir Avaliação Gratuita</button>
+        <p id="lead-form-status" class="lead-form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- POP-UP DE CAPTAÇÃO DE LEADS (aparece no topo da visita, antes do scroll ao formulário final) -->
+  <div class="lead-popup-overlay" id="lead-popup-overlay" aria-hidden="true">
+    <div class="lead-popup-card" role="dialog" aria-modal="true" aria-labelledby="lead-popup-heading">
+      <button type="button" class="lead-popup-close" id="lead-popup-close" aria-label="Fechar">&times;</button>
+      <div class="section-head" style="max-width:100%;">
+        <div class="eyebrow">Candidatura</div>
+        <h2 id="lead-popup-heading" style="font-size:clamp(20px,2.6vw,26px);">Peça a sua avaliação inicial gratuita</h2>
+        <p>Antes de continuar a explorar o site, deixe os seus dados. A nossa equipa entra em contacto em poucas horas.</p>
+      </div>
+      <form class="lead-form" id="turbo-lead-form-popup" data-popup="true" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="popup-lead-nome">Nome *</label>
+            <input type="text" id="popup-lead-nome" name="nome" placeholder="O seu nome" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label for="popup-lead-email">Email *</label>
+            <input type="email" id="popup-lead-email" name="email" placeholder="email@exemplo.pt" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="popup-lead-whatsapp">Número de WhatsApp *</label>
+            <input type="tel" id="popup-lead-whatsapp" name="whatsapp" placeholder="+351 9XX XXX XXX" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label for="popup-lead-nicho">Nicho de mercado *</label>
+            <input type="text" id="popup-lead-nicho" name="nicho" placeholder="Ex: Clínica de estética" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Faturação mensal atual do negócio *</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="faturacao" value="menos de 5k" required> Menos de 5.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 5k e 10k"> 5.000 - 10.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 10k e 20k"> 10.000 - 20.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="entre 20k e 40k"> 20.000 - 40.000</label>
+            <label class="radio-option"><input type="radio" name="faturacao" value="mais de 40k"> +40.000</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="lead-form-submit-popup">Pedir Avaliação Gratuita</button>
+        <p class="lead-form-status"></p>
+      </form>
+    </div>
+  </div>
 
 </main>
 
@@ -1310,7 +1390,6 @@
         <a href="/gestao-trafego-pago.html">Tráfego Pago</a>
         <a href="/gestao-redes-sociais.html">Redes Sociais</a>
         <a href="/automacoes-agentes-ia.html">Automações &amp; IA</a>
-        <a href="/apoio-domiciliario.html">Apoio Domiciliário</a>
       </div>
       <div style="display:flex;gap:10px;">
         <a class="social-ic" href="https://www.instagram.com/turbotrafego_gt/" target="_blank" rel="noopener" aria-label="Instagram">
@@ -1557,61 +1636,218 @@
   })();
 </script>
 
+<!-- FORMULÁRIO(S) DE LEADS: envio direto para o TurboCRM + eventos para o GTM/GA4 -->
+<!-- Suporta vários formulários na página (ex: o do final da página e o do pop-up do topo) -->
 <script>
-(function(){
-  var overlay = document.getElementById('leadgenOverlay');
-  var closeBtn = document.getElementById('leadgenClose');
-  var form = document.getElementById('leadgenForm');
-  if(!overlay || !form) return;
-  var STORAGE_KEY = 'tt_leadgen_dismissed_until';
-  var dismissedUntil = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+(function () {
+  var WEBHOOK_URL = 'https://turbocrm.higgsfield.app/api/leads/193be1293f46183e52b4186e54873c85f0ac68fa8b88f09b2492999a6def5dd3';
 
-  function openModal(){
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
+  function initLeadForm(form) {
+    if (!form) return;
+    var statusEl = form.querySelector('.lead-form-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    // realça visualmente a opção de faturação selecionada
+    form.querySelectorAll('.radio-option').forEach(function (opt) {
+      var input = opt.querySelector('input');
+      input.addEventListener('change', function () {
+        form.querySelectorAll('.radio-option').forEach(function (o) { o.classList.remove('checked'); });
+        opt.classList.add('checked');
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var nome = form.querySelector('[name="nome"]').value.trim();
+      var email = form.querySelector('[name="email"]').value.trim();
+      var whatsapp = form.querySelector('[name="whatsapp"]').value.trim();
+      var nicho = form.querySelector('[name="nicho"]').value.trim();
+      var faturacaoEl = form.querySelector('input[name="faturacao"]:checked');
+      var faturacao = faturacaoEl ? faturacaoEl.value : '';
+
+      function showFeedback(type, message) {
+        statusEl.className = 'lead-form-status form-feedback ' + type;
+        statusEl.innerHTML = '<span class="fb-icon">' + (type === 'success' ? '✓' : '⚠') + '</span><span>' + message + '</span>';
+        requestAnimationFrame(function () {
+          statusEl.classList.add('visible');
+        });
+      }
+
+      if (!nome || !email || !whatsapp || !nicho || !faturacao) {
+        showFeedback('error', 'Por favor preencha todos os campos, incluindo a faturação mensal.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      var originalLabel = submitBtn.textContent;
+      submitBtn.textContent = 'A enviar...';
+      statusEl.className = 'lead-form-status';
+      statusEl.textContent = '';
+
+      var origem = form.dataset.popup === 'true' ? 'popup-topo' : 'formulario-final';
+      var notas = 'Nicho: ' + nicho + ' | Faturação mensal: ' + faturacao + ' | Origem: ' + origem;
+
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+                // mode: 'no-cors' + Content-Type: text/plain: a API do TurboCRM ainda nao
+        // devolve Access-Control-Allow-Origin na resposta, por isso em modo 'cors'
+        // normal o fetch() falha sempre (TypeError: Failed to fetch), mesmo quando
+        // o lead e criado no CRM (confirmado com testes diretos). Em 'no-cors' o
+        // pedido e enviado e recebido pelo servidor na mesma, so a resposta fica
+        // opaca (nao da para ler o status nem o corpo) - ver bloco .then() abaixo.
+        // Isto deve ser revertido assim que o backend do TurboCRM passar a responder
+        // com os cabecalhos CORS corretos.
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({
+          name: nome,
+          nome: nome,
+          email: email,
+          phone: whatsapp,
+          telefone: whatsapp,
+          nicho: nicho,
+          niche: nicho,
+          faturacao_mensal: faturacao,
+          revenue_range: faturacao,
+          message: notas,
+          notes: notas,
+          origem: origem
+        })
+      }).then(function () {
+        // Resposta opaca (ver nota acima): chegar aqui sem excecao ja confirma que
+        // o pedido foi enviado e recebido pelo servidor.
+        return {};
+      }).then(function () {
+        showFeedback('success', 'Contacto submetido com sucesso! A nossa equipa vai entrar em contacto consigo em breve.');
+        submitBtn.textContent = originalLabel;
+        submitBtn.disabled = false;
+        form.reset();
+        form.querySelectorAll('.radio-option.checked').forEach(function (o) { o.classList.remove('checked'); });
+
+        // Evento para o Google Tag Manager / GA4
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'lead_form_submit',
+          lead_nicho: nicho,
+          lead_faturacao: faturacao,
+          lead_origem: origem
+        });
+
+        // Conversão do Google Ads (campanha de Pesquisa - Geração de Leads TurboTráfego)
+        if (typeof gtag === 'function') {
+          gtag('event', 'conversion', {
+            'send_to': 'AW-16552238232/rq3RCPezn7wdEJi53NQ9',
+            'value': 1.0,
+            'currency': 'EUR'
+          });
+        }
+
+        // se foi submetido a partir do pop-up, fecha-o automaticamente passado um momento
+        if (form.dataset.popup === 'true' && typeof window.__turboClosePopup === 'function') {
+          setTimeout(window.__turboClosePopup, 2200);
+        }
+      }).catch(function () {
+        showFeedback('error', 'Ocorreu um erro ao enviar. Tente novamente ou fale connosco pelo WhatsApp.');
+        submitBtn.textContent = originalLabel;
+        submitBtn.disabled = false;
+      });
+    });
   }
-  function closeModal(remember){
-    overlay.classList.remove('is-open');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
-    if(remember){
-      var threeDays = 3*24*60*60*1000;
-      localStorage.setItem(STORAGE_KEY, String(Date.now() + threeDays));
-    }
-  }
 
-  if(Date.now() > dismissedUntil){
-    window.setTimeout(openModal, 900);
-  }
-
-  closeBtn.addEventListener('click', function(){ closeModal(true); });
-  overlay.addEventListener('click', function(e){ if(e.target === overlay) closeModal(true); });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal(true); });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-    var nome = document.getElementById('lgNome').value.trim();
-    var email = document.getElementById('lgEmail').value.trim();
-    var whats = document.getElementById('lgWhats').value.trim();
-    var nicho = document.getElementById('lgNicho').value.trim();
-    var faturacaoEl = form.querySelector('input[name="faturacao"]:checked');
-    var faturacao = faturacaoEl ? faturacaoEl.value : '';
-
-    var msg = 'Olá Miguel, quero pedir a avaliação inicial gratuita.\n' +
-      'Nome: ' + nome + '\n' +
-      'Email: ' + email + '\n' +
-      'WhatsApp: ' + whats + '\n' +
-      'Nicho: ' + nicho + '\n' +
-      'Faturação mensal: ' + faturacao;
-
-    var waUrl = 'https://wa.me/351928406024?text=' + encodeURIComponent(msg);
-    window.open(waUrl, '_blank', 'noopener');
-    closeModal(true);
-    form.reset();
-  });
+  document.querySelectorAll('.lead-form').forEach(initLeadForm);
 })();
 </script>
+
+<!-- POP-UP DE LEADS NO TOPO: aparece automaticamente ao fim de alguns segundos ou ao rolar a página -->
+<script>
+(function () {
+  var overlay = document.getElementById('lead-popup-overlay');
+  if (!overlay) return;
+
+  var closeBtn = document.getElementById('lead-popup-close');
+  var STORAGE_KEY = 'turbo_popup_interacted';
+
+  function markInteracted() {
+    try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+  }
+  function alreadyInteracted() {
+    try { return sessionStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function openPopup() {
+    if (alreadyInteracted()) return;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    markInteracted();
+
+    // Evento para o Google Tag Manager / GA4 (impressão do pop-up)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'lead_popup_shown' });
+  }
+
+  function closePopup() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    markInteracted();
+  }
+  window.__turboClosePopup = closePopup;
+
+  closeBtn.addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closePopup();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closePopup();
+  });
+
+  // se o lead já converteu no formulário do final antes do pop-up aparecer, não voltamos a incomodar
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('lead-form')) {
+      markInteracted();
+    }
+  }, true);
+
+  var timeoutId = window.setTimeout(openPopup, 9000);
+  var triggered = false;
+  window.addEventListener('scroll', function () {
+    if (triggered || alreadyInteracted()) return;
+    var max = document.body.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (window.scrollY / max) : 0;
+    if (pct > 0.3) {
+      triggered = true;
+      window.clearTimeout(timeoutId);
+      openPopup();
+    }
+  }, { passive: true });
+})();
+</script>
+
+<!-- TRACKING DE CLIQUES: botões de WhatsApp e TurboCRM (qualquer secção da página) -->
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    window.dataLayer = window.dataLayer || [];
+
+    if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp.com') !== -1) {
+      window.dataLayer.push({
+        event: 'whatsapp_click',
+        link_url: href,
+        link_text: (link.textContent || '').trim().slice(0, 80)
+      });
+    } else if (href.indexOf('turbocrm.higgsfield.app') !== -1) {
+      window.dataLayer.push({
+        event: 'turbocrm_click',
+        link_url: href,
+        link_text: (link.textContent || '').trim().slice(0, 80)
+      });
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
