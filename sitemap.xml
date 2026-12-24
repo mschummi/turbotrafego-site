@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agencia.turbotrafego.pt/</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/gestao-trafego-pago.html</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/gestao-redes-sociais.html</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/automacoes-agentes-ia.html</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/apoio-domiciliario.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/privacidade.html</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -44,49 +44,49 @@
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/meta-business-agent-agente-ia-whatsapp.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/publicidade-clinica-estetica-ers.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/ai-act-agente-ia-whatsapp-aviso-pme.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/angariar-imoveis-anuncios-imobiliarias.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/ia-decisao-compra-pme-chatgpt.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/estatuto-pessoa-idosa-apoio-domiciliario.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/leads-clinica-marcacoes-meta-crm.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agencia.turbotrafego.pt/blog/ia-pme-2027-o-que-preparar.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -101,5 +101,35 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/construcao-crm.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/criacao-websites.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/landing-pages.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/cookies.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://agencia.turbotrafego.pt/termos.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
 </urlset>
