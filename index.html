@@ -301,14 +301,14 @@
 </script>
 <link rel="preload" href="/fontes/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=63e45ba9">
-<link rel="stylesheet" href="/css/inicio.css?v=6b1c26fb">
+<link rel="stylesheet" href="/css/inicio.css?v=7da40de8">
 </head>
 <body>
 <div id="abertura" hidden><div class="ab-cena" aria-hidden="true"><div class="ab-raios"></div><b class="ab-barra a"></b><b class="ab-barra b"></b><p class="ab-frase">MAIS CLIENTES, MAIS FATURAÇÃO</p>
 <svg class="ab-losango" viewBox="0 0 200 200"><path pathLength="1" d="M100 4 196 100 100 196 4 100Z"/></svg><div class="ab-faiscas"></div><i class="ab-onda"></i><i class="ab-onda dois"></i><i class="ab-onda tres"></i>
 <div class="ab-logo"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><em></em></div><div class="ab-clarao"></div></div><button type="button" class="ab-saltar">Saltar abertura</button></div>
 <script>(function(){var a=document.getElementById('abertura'),d=document.documentElement,visto;try{visto=sessionStorage.getItem('tt_abertura')}catch(e){}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||(visto&&!d.hasAttribute('data-rascunho')))return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||(Date.now()-visto<18e5&&!d.hasAttribute('data-rascunho')))return;
 var f='',r='';for(var i=0;i<34;i++){var g=Math.random()*6.28,n=220+Math.random()*620;f+='<b style="--x:'+(Math.cos(g)*n|0)+'px;--y:'+(Math.sin(g)*n*.7|0)+'px;--l:'+(14+Math.random()*44|0)+'px;--t:'+(Math.random()*.25).toFixed(2)+'s"></b>'}
 for(i=0;i<22;i++)r+='<b style="--t:'+(Math.random()*100|0)+'%;--w:'+(160+Math.random()*520|0)+'px;--a:'+(1.25+Math.random()*.75).toFixed(2)+'s"></b>';
 a.querySelector('.ab-faiscas').innerHTML=f;a.querySelector('.ab-raios').innerHTML=r;a.hidden=false;d.classList.add('com-abertura')})()</script>
@@ -409,6 +409,6 @@ a.querySelector('.ab-faiscas').innerHTML=f;a.querySelector('.ab-raios').innerHTM
 <div class="mel" aria-hidden="true"><label for="popup-empresa-site">Não preencher</label><input id="popup-empresa-site" name="empresa_site" tabindex="-1" autocomplete="off"></div>
 <p class="estado" role="status"></p><div class="pp-botoes"><button type="button" class="pp-voltar" hidden>Voltar</button><button type="submit" class="cta"><span>Continuar</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></i></button></div></form></div></dialog>
 <script src="/js/site.js?v=582f2bd9" defer></script>
-<script src="/js/inicio.js?v=e7aa31d8" defer></script>
+<script src="/js/inicio.js?v=516b5cef" defer></script>
 </body>
 </html>

@@ -305,3 +305,33 @@ form fieldset label{flex:1 1 44%}form fieldset span{text-align:center;padding-in
 .faq details p{padding-right:0}
 #abertura .ab-saltar{bottom:calc(22px + env(safe-area-inset-bottom))}
 }
+
+/* Movimento no telemóvel */
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+.movel .hero .riscas{opacity:.85}.movel .hero .riscas b{display:block;height:2px}
+.movel .emblema{transform-origin:50% 40%;will-change:transform}
+.movel .peca{animation:m-flutua 4.5s ease-in-out infinite}
+.movel .peca i::before{animation-duration:4s;animation-delay:.8s}
+.movel .hero .cta{animation:m-pulsa 2.6s 1.5s infinite}
+.entrou.movel .hero-crm{animation:m-sobe .6s cubic-bezier(.2,.8,.2,1) both}
+.entrou.movel .hero h1{animation:m-sobe .7s .1s cubic-bezier(.2,.8,.2,1) both}
+.entrou.movel .hero .texto>div+div{animation:m-sobe .7s .25s cubic-bezier(.2,.8,.2,1) both}
+.m-espera{opacity:0}
+.m-entra{animation:.75s cubic-bezier(.2,.9,.25,1) both}
+.m-titulo.m-entra{animation-name:m-titulo}
+.m-lado.m-entra{animation-name:m-esq}.m-lado.m-dir.m-entra{animation-name:m-dir}
+.m-salta.m-entra{animation-name:m-salta}
+.m-carta.m-entra{animation-name:m-carta}
+.m-barra{position:fixed;left:0;right:0;top:0;height:3px;z-index:120;background:linear-gradient(90deg,#9c7a34,#ffe9bd);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
+.cta:active,.contorno:active{scale:.96}
+}
+@keyframes m-flutua{0%,100%{transform:perspective(900px) rotateY(-11deg) rotateX(4deg)}50%{transform:perspective(900px) rotateY(11deg) rotateX(-3deg) translateY(-9px)}}
+@keyframes m-pulsa{0%{box-shadow:0 0 0 0 rgba(232,197,132,.75)}70%,100%{box-shadow:0 0 0 16px rgba(232,197,132,0)}}
+@keyframes m-sobe{from{opacity:0;translate:0 46px}}
+@keyframes m-titulo{from{opacity:0;translate:0 50px;clip-path:inset(0 0 100% 0)}to{clip-path:inset(-10% -5%)}}
+@keyframes m-esq{from{opacity:0;translate:-60px 0}}
+@keyframes m-dir{from{opacity:0;translate:60px 0}}
+@keyframes m-salta{from{opacity:0;translate:0 56px;scale:.86}}
+@keyframes m-carta{from{opacity:0;translate:40px 30px;rotate:6deg;scale:.9}}
+@media(max-width:600px){.emblema{width:min(80vw,330px)}}
+@media(max-width:900px){.movel .hero .riscas{opacity:.7;-webkit-mask:linear-gradient(#000 34%,transparent 44%);mask:linear-gradient(#000 34%,transparent 44%)}.movel .hero .riscas b{height:1px}}

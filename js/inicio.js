@@ -94,15 +94,36 @@
   /* Abertura: o logótipo voa do centro do ecrã para o lugar final */
   var ab=$('#abertura'),html=d.documentElement;
   if(ab.hidden)armar();else{
-    try{sessionStorage.setItem('tt_abertura','1')}catch(e){}
+    try{sessionStorage.setItem('tt_abertura',Date.now())}catch(e){}
     var saiu=false,fica=$('.emblema .peca'),voa=$('.ab-logo');
     function sair(){if(saiu)return;saiu=true;scrollTo({top:0,behavior:'instant'});
       var a=voa.getBoundingClientRect(),b=$('img',fica).getBoundingClientRect(),e=b.width/a.width;
       ab.classList.add('sai');
       var an=voa.animate([{transform:getComputedStyle(voa).transform==='none'?'none':getComputedStyle(voa).transform},{transform:'translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale('+e+')'}],{duration:850,easing:'cubic-bezier(.7,0,.15,1)',fill:'forwards'});
-      var fim=function(){html.classList.remove('com-abertura');ab.remove();armar()};an.onfinish=fim;setTimeout(function(){if(ab.isConnected)fim()},1200)}
+      var fim=function(){html.classList.remove('com-abertura');html.classList.add('entrou');ab.remove();armar()};an.onfinish=fim;setTimeout(function(){if(ab.isConnected)fim()},1200)}
     var t0=performance.now(),resta=Math.max(0,4300-t0+(performance.getEntriesByName('first-contentful-paint')[0]||{startTime:0}).startTime);
     setTimeout(sair,resta);
-    ['wheel','touchmove','keydown'].forEach(function(v){addEventListener(v,function(e){if(!saiu&&(v!=='keydown'||e.key!=='Tab'))sair()},{passive:true})});
+    ['wheel','keydown'].forEach(function(v){addEventListener(v,function(e){if(!saiu&&(v!=='keydown'||e.key!=='Tab'))sair()},{passive:true})});
     $('.ab-saltar').addEventListener('click',sair)}
+
+  /* Telemóvel e tablet: o movimento vem do deslizar, porque não há rato */
+  if(!calmo&&matchMedia('(max-width:900px)').matches&&'IntersectionObserver'in window){
+    html.classList.add('movel');
+    /* A secção seguinte sobe por cima da abertura, como no computador */
+    function cola(){hero.style.top=Math.min(0,innerHeight-hero.offsetHeight)+'px'}
+    hero.style.position='sticky';cola();addEventListener('resize',cola);addEventListener('load',cola);
+    /* O emblema roda e afasta-se com o deslizar */
+    var barra=d.createElement('i'),pede=false;barra.className='m-barra';barra.setAttribute('aria-hidden','true');d.body.appendChild(barra);
+    function mexe(){pede=false;var p=Math.min(Math.max(scrollY/hero.offsetHeight,0),1);
+      emb.style.transform='translateY('+(p*70).toFixed(1)+'px) scale('+(1-p*.25).toFixed(3)+') rotate('+(p*-9).toFixed(2)+'deg)';
+      barra.style.transform='scaleX('+(scrollY/Math.max(1,d.documentElement.scrollHeight-innerHeight)).toFixed(4)+')'}
+    addEventListener('scroll',function(){if(!pede){pede=true;requestAnimationFrame(mexe)}},{passive:true});mexe();
+    /* Cada bloco entra quando chega ao ecrã */
+    var om=new IntersectionObserver(function(l){var k=0;l.forEach(function(e){if(!e.isIntersecting)return;om.unobserve(e.target);var el=e.target;el.style.animationDelay=(k++*90)+'ms';el.classList.add('m-entra');el.classList.remove('m-espera');
+      el.addEventListener('animationend',function f(ev){if(ev.target!==el)return;el.classList.remove('m-entra');el.style.animationDelay='';el.removeEventListener('animationend',f)})})},{rootMargin:'0px 0px -8% 0px'});
+    [['.topo h2,.crm h2,.passo h2,.quem h2,.faq h2','m-titulo'],['.lista details,.sistema li,.passo li,.faq details,.crm ul li','m-lado'],['.efeitos>div,.numeros dl div,.artigos a,.crm-quadro,.quem img,.cartao','m-salta'],['.caso,.formacao li','m-carta']].forEach(function(g){
+      $$(g[0]).forEach(function(el,i){if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('m-espera',g[1]);if(i%2)el.classList.add('m-dir');om.observe(el)})});
+    /* A secção ao centro acende as riscas */
+    $$('a.cta,.contorno').forEach(function(b){b.addEventListener('touchstart',function(){},{passive:true})});
+  }
 })();
