@@ -34,7 +34,7 @@ header#siteHeader{position:fixed;inset:0 0 auto;z-index:100;background:none!impo
 #mobileMenu.open{display:grid;gap:0}
 #mobileMenu a{color:#f3efe6;text-decoration:none;font-size:16.5px;padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
 #mobileMenu a:last-child{border:0}
-@media(max-width:1120px){.pilula{display:none}#burgerBtn{display:grid}header#siteHeader{grid-template-columns:1fr auto}}
+@media(max-width:1240px){.pilula{display:none}#burgerBtn{display:grid}header#siteHeader{grid-template-columns:1fr auto}}
 @media(max-width:560px){header#siteHeader{padding:12px 16px}#siteHeader .cta{padding:0 16px;min-height:46px;font-size:14px}#siteHeader .cta i,#siteHeader .cta .longo{display:none}#siteHeader .marca img{width:70px}#siteHeader.em-baixo .marca img{width:58px}}
 
 /* Riscas de velocidade */
