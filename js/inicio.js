@@ -83,8 +83,8 @@
   pp.addEventListener('click',function(e){if(e.target===pp)fechar()});pv.addEventListener('click',function(){passo(n-1,true)});
   pf.addEventListener('submit',function(e){e.preventDefault();if(!valida(ps3[n],pe))return;if(n<2)passo(n+1,true);else envia(pf,pe,pb,origem,function(){setTimeout(function(){fechar();passo(0)},2600)})});
   $$('[data-popup]').forEach(function(a){a.addEventListener('click',function(e){if(pp.showModal){e.preventDefault();abrir('popup-botao')}})});
-  function armar(){if(jaViu()&&!rascunho)return;var feito=false;
-    function vai(){if(feito)return;var a=d.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)){setTimeout(vai,8000);return}feito=true;removeEventListener('scroll',rol);abrir('popup-topo')}
+  function armar(){if((jaViu()&&!rascunho)||/^#(formulario|contacto)$/.test(location.hash))return;var feito=false,zona=$('#contacto');
+    function vai(){if(feito)return;var a=d.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)){setTimeout(vai,8000);return}var z=zona.getBoundingClientRect();if(z.top<innerHeight&&z.bottom>0)return;feito=true;removeEventListener('scroll',rol);abrir('popup-topo')}
     function rol(){if(scrollY/(d.body.scrollHeight-innerHeight)>.3)vai()}
     setTimeout(vai,9000);addEventListener('scroll',rol,{passive:true});
     f.addEventListener('focusin',function(){feito=true})}
