@@ -27,6 +27,7 @@
   try{lido=JSON.parse(localStorage.getItem(CH))}catch(e){}
   window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};
   function aplicar(c){
+    window.ttPublicidade=!!c.publicidade;
     if(rascunho)return;
     var m=c.medicao?'granted':'denied',p=c.publicidade?'granted':'denied';
     if(!carregado)gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});

@@ -66,7 +66,7 @@
     fetch('https://turbocrm.higgsfield.app/api/leads/193be1293f46183e52b4186e54873c85f0ac68fa8b88f09b2492999a6def5dd3',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:v('nome'),nome:v('nome'),email:v('email'),phone:v('whatsapp'),telefone:v('whatsapp'),nicho:v('nicho'),niche:v('nicho'),faturacao_mensal:v('faturacao'),revenue_range:v('faturacao'),message:no,notes:no,origem:origem})})
     .then(function(){st.className+=' ok';st.textContent='Pedido enviado. Entramos em contacto consigo em poucas horas.';marca();
       dataLayer.push({event:'lead_form_submit',lead_nicho:v('nicho'),lead_faturacao:v('faturacao'),lead_origem:origem});
-      gtag('event','conversion',{send_to:'AW-16552238232/rq3RCPezn7wdEJi53NQ9',value:1,currency:'EUR'});f.reset();if(fim)fim()},
+      if(window.ttPublicidade)gtag('event','conversion',{send_to:'AW-16552238232/rq3RCPezn7wdEJi53NQ9',value:1,currency:'EUR'});f.reset();if(fim)fim()},
       function(){st.className+=' erro';st.textContent='O envio falhou. Tente novamente ou fale connosco pelo WhatsApp: +351 928 406 024.'})
     .then(function(){bt.disabled=false})}
   var f=$('#turbo-lead-form'),st=$('#lead-form-status');
