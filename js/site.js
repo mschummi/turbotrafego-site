@@ -4,11 +4,11 @@
   var rascunho=d.documentElement.hasAttribute('data-rascunho');
 
   /* Cor da marca conforme o fundo que passa por baixo do cabeçalho */
-  var cab=$('#siteHeader'),escuros=$$('.hero,.art-hero,.breadcrumb,.escuro,.cta-final,.policy h1,footer.rodape'),espera=false;
+  var cab=$('#siteHeader'),wa=$('.wa-float'),escuros=$$('.hero,.art-hero,.breadcrumb,.crm,.escuro,.cta-final,.policy h1,footer.rodape'),espera=false;
   function cor(){espera=false;var y=40,sobre=false,claros=$$('[data-claro]');
     escuros.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y)sobre=true});
     claros.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<=y&&r.bottom>y)sobre=false});
-    cab.classList.toggle('sobre-claro',!sobre);cab.classList.toggle('em-baixo',scrollY>90)}
+    cab.classList.toggle('sobre-claro',!sobre);cab.classList.toggle('em-baixo',scrollY>90);if(wa)wa.classList.toggle('no-topo',scrollY<innerHeight*.6)}
   function pede(){if(!espera){espera=true;requestAnimationFrame(cor)}}
   addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);cor();
 

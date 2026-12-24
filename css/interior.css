@@ -36,3 +36,5 @@ body{background:#fff;overflow-x:clip!important}.bg-fx{display:none}
 .toc h2{letter-spacing:0!important;text-transform:none!important}
 @media(max-width:480px){.hero h1,.art-hero h1{font-size:33px!important}}
 .policy .updated{margin-bottom:34px!important}@media(max-width:700px){.breadcrumb{padding-top:84px!important;height:132px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:600px){.hero-cta-row .btn,.crm-promo-actions .btn{width:100%}.hero,.art-hero{padding-top:158px!important;padding-bottom:84px!important}.hero p.lead,.art-hero p.lead{font-size:17px!important}.section-pad{padding:56px 0!important}.prose,.faq-wrap,.src{padding-inline:20px!important}.wrap{padding-inline:20px!important}.faq-q{min-height:44px}.quick-answer{padding:18px!important}.crm-promo{padding:28px 20px!important}.contact-card,.system-visual{padding:24px 18px!important}}
+.contact-row a{display:inline-block;padding:10px 0}
