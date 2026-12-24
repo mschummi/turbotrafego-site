@@ -10,7 +10,7 @@ Site em produção: https://agencia.turbotrafego.pt (GitHub Pages, ramo `main`).
 5. Acrescentar o artigo no topo de `blog/index.html`, em `sitemap.xml` e em `llms.txt`. A página inicial atualiza os três mais recentes sozinha, mas convém trocar também os que estão no HTML de `index.html`.
 
 ## Dados da empresa
-Nome: TurboTráfego Agência de Marketing Digital. Localização: Loures, Lisboa. Telefone: +351 928 406 024. Email: comercial@turbotrafego.pt.
+Titular: Miguel Conceição, em nome individual (ainda não há empresa constituída). Nome comercial: TurboTráfego Agência de Marketing Digital. Localização: Loures, Lisboa. Telefone: +351 928 406 024. Email: comercial@turbotrafego.pt.
 
 ## Escrita
 Português de Portugal, sem travessões.
