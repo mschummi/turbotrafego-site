@@ -18,7 +18,6 @@
 
   /* Setores */
   var bts=$$('.setores button'),pain=$$('.painel'),at=0,rel;
-  $$('.painel .fita').forEach(function(f){$$('li',f).forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');f.appendChild(c)})});
   function setor(i){at=i;bts.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});pain.forEach(function(p,k){p.hidden=k!==i})}
   function roda(){clearInterval(rel);if(!parado)rel=setInterval(function(){if(!parado)setor((at+1)%bts.length)},5500)}
   bts.forEach(function(b,i){b.addEventListener('click',function(){setor(i);clearInterval(rel)})});

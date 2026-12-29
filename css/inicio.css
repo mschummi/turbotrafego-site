@@ -346,3 +346,9 @@ form fieldset label{flex:1 1 44%}form fieldset span{text-align:center;padding-in
 .recorte figcaption{margin-top:8px;font-size:14px;color:var(--cinza)}.recorte figcaption a{color:#6d5016}
 @media(max-width:860px){.destaques{grid-template-columns:minmax(0,1fr)}.destaques h3{min-height:0}.destaques .folha{padding:22px 16px}}
 .destaques dd{white-space:nowrap}
+
+/* Sem cópias: os números por setor balançam em vez de rodar em ciclo */
+.montra{height:auto;overflow:visible;-webkit-mask:none;mask:none;padding-block:28px}
+.fita{animation:balanca 7s ease-in-out infinite alternate}.fita+.fita{animation-direction:alternate-reverse}
+@keyframes balanca{from{transform:translateY(-24px)}to{transform:translateY(24px)}}
+@media(max-width:900px){.montra{height:auto}}
