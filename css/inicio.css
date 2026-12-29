@@ -335,3 +335,14 @@ form fieldset label{flex:1 1 44%}form fieldset span{text-align:center;padding-in
 @keyframes m-carta{from{opacity:0;translate:40px 30px;rotate:6deg;scale:.9}}
 @media(max-width:600px){.emblema{width:min(80vw,330px)}}
 @media(max-width:900px){.movel .hero .riscas{opacity:.7;-webkit-mask:linear-gradient(#000 34%,transparent 44%);mask:linear-gradient(#000 34%,transparent 44%)}.movel .hero .riscas b{height:1px}}
+
+/* Casos com recorte do Google Ads */
+.destaques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.destaques .caso{width:auto}
+.destaques .folha{display:flex;flex-direction:column}
+.destaques h3{font-size:clamp(25px,2.5vw,31px);min-height:2.2em}
+.recorte{margin:auto 0 0;padding-top:20px}
+.recorte img{width:100%;height:auto;border:1px solid var(--linha);border-radius:12px}
+.recorte figcaption{margin-top:8px;font-size:14px;color:var(--cinza)}.recorte figcaption a{color:#6d5016}
+@media(max-width:860px){.destaques{grid-template-columns:minmax(0,1fr)}.destaques h3{min-height:0}.destaques .folha{padding:22px 16px}}
+.destaques dd{white-space:nowrap}
